@@ -44,7 +44,7 @@ int main() {
 	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 	glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
 
-	GLFWwindow *window = glfwCreateWindow(WIDTH, HEIGHT, "Practica 0", nullptr, nullptr);
+	GLFWwindow *window = glfwCreateWindow(WIDTH, HEIGHT, "Practica 0", nullptr, nullptr); //Creacion de ventana
 	
 	int screenWidth, screenHeight;
 
@@ -64,7 +64,7 @@ int main() {
 
 	//Verificación de errores de inicialización de glew
 
-	if (GLEW_OK != glewInit()) {
+	if (GLEW_OK !=  glewInit()) {
 		std::cout << "Failed to initialise GLEW" << std::endl;
 		return EXIT_FAILURE;
 	}
@@ -119,18 +119,18 @@ int main() {
 
 		// Render
 		// Clear the colorbuffer
-		glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+		glClearColor(0.2f, 0.3f, 0.3f, 1.0f); //Color RGB & alpha = 1(Transparencias)
 		glClear(GL_COLOR_BUFFER_BIT);
 
 
 		// Draw our first triangle
 
 		glBindVertexArray(VAO);
-		glDrawArrays(GL_TRIANGLES, 0, 3);
+		glDrawArrays(GL_TRIANGLES, 0, 3);// A partir del 0 toma 3 posiciones
 		glBindVertexArray(0);
 
 		// Swap the screen buffers
-		glfwSwapBuffers(window);
+		glfwSwapBuffers(window); // Limpiezza de buffers
 	}
 
 
